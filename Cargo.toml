@@ -1,0 +1,36 @@
+[workspace]
+members = ["engine"]
+resolver = "3"
+
+[package]
+name = "slave-driver"
+version = "0.3.1"
+edition = "2024"
+publish = false
+
+[[bin]]
+name = "SlaveDriver"
+path = "src/main.rs"
+
+[features]
+default = ["classifier"]
+classifier = ["dep:sd-engine"]
+
+[dependencies]
+sd-engine = { path = "engine", optional = true }
+rusqlite = "0.32.1"
+image = { version = "0.25", default-features = false, features = ["png","ico"] }
+sha2 = "0.10"
+eframe = { version = "0.31.1", default-features = false, features = ["default_fonts", "glow"] }
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+windows-core = "0.58"
+windows = { version = "0.58", features = ["implement","Win32_System_TaskScheduler","Win32_System_Ole","Win32_System_Com","Win32_UI_Shell"] }
+windows-sys = { version = "0.59", features = ["Win32_Foundation","Win32_Graphics_Gdi","Win32_System_LibraryLoader","Win32_UI_WindowsAndMessaging","Win32_UI_Shell","Win32_UI_Shell_Common","Win32_System_Com","Win32_System_Threading","Win32_Security","Win32_Storage_FileSystem"] }
+
+[profile.dev]
+debug = 0
+incremental = false
+
+[profile.release]
+opt-level = "s"
+strip = true

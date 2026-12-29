@@ -1,0 +1,8 @@
+/target/
+/.private/
+/engine/target/
+/engine/*.exe
+/engine/*.pdb
+*.sqlite*
+/build/
+*.log
